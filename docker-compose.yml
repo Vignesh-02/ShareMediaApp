@@ -1,0 +1,29 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: sharemedia-backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env          # or .env.prod in production
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: sharemedia-frontend
+    ports:
+      - "8502:8501"
+    env_file:
+      - .env          # or .env.prod in production
+    environment:
+      # Override BACKEND_URL in Docker network
+      BACKEND_URL: "http://backend:8000"
+    depends_on:
+      - backend
+    restart: unless-stopped

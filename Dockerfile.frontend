@@ -1,0 +1,20 @@
+FROM python:3.13-slim
+
+ENV PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1
+
+WORKDIR /app
+
+# Install frontend requirements
+COPY requirements-frontend.txt .
+RUN pip install --no-cache-dir -r requirements-frontend.txt
+
+# Copy frontend app
+COPY frontend.py ./frontend.py
+
+# Will be overridden in compose for production:
+ENV BACKEND_URL=http://localhost:8000
+
+EXPOSE 8501
+
+CMD ["streamlit", "run", "frontend.py", "--server.port", "8501", "--server.address", "0.0.0.0", "--server.headless", "true"]
