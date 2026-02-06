@@ -1,0 +1,39 @@
+# Render Blueprint: deploy backend + frontend as separate free services.
+# Docs: https://render.com/docs/blueprint-spec
+# After connecting the repo, set env vars in Dashboard (or use Render's env UI).
+
+services:
+  # FastAPI backend
+  - type: web
+    name: sharemedia-backend
+    runtime: python
+    region: oregon
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.app:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: IMAGEKIT_PRIVATE_KEY
+        sync: false
+      - key: IMAGEKIT_PUBLIC_KEY
+        sync: false
+      - key: IMAGEKIT_URL
+        sync: false
+
+  # Streamlit frontend
+  - type: web
+    name: sharemedia-frontend
+    runtime: python
+    region: oregon
+    plan: free
+    buildCommand: pip install -r requirements-frontend.txt
+    startCommand: streamlit run frontend.py --server.port $PORT --server.address 0.0.0.0 --server.headless true
+    envVars:
+      - key: BACKEND_URL
+        fromService:
+          type: web
+          name: sharemedia-backend
+          envVarKey: RENDER_EXTERNAL_URL

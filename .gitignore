@@ -1,0 +1,68 @@
+# =========================
+# Python
+# =========================
+__pycache__/
+*.py[cod]
+*$py.class
+
+# =========================
+# Virtual environments
+# =========================
+venv/
+.env/
+.venv/
+ENV/
+env/
+
+# =========================
+# Environment variables
+# =========================
+.env
+.env.*
+!.env.example
+
+# =========================
+# FastAPI / Uvicorn
+# =========================
+*.log
+uvicorn.log
+gunicorn.log
+
+# =========================
+# Database / local storage
+# =========================
+*.sqlite3
+*.db
+data/
+storage/
+instance/
+
+# =========================
+# Caches & tooling
+# =========================
+.pytest_cache/
+.mypy_cache/
+.pyright/
+.coverage
+htmlcov/
+
+# =========================
+# IDEs & OS
+# =========================
+.vscode/
+.idea/
+.qodo/
+.DS_Store
+Thumbs.db
+
+# =========================
+# Build / packaging
+# =========================
+dist/
+build/
+*.egg-info/
+
+# =========================
+# Docker
+# =========================
+docker-compose.override.yml
